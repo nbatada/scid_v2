@@ -1,0 +1,18 @@
+Package: scidv2
+Type: Package
+Title: Seurat and Matrix Interfaces for scID Reference Mapping
+Version: 0.1.0
+Authors@R: c(person("Katerina", "Boufea", role = "aut",
+           comment = "Original scID implementation"),
+    person("Nizar N.", "Batada", role = c("aut", "cre"),
+           email = "nbatada@users.noreply.github.com"))
+Description: Fits signed scID signatures from labeled references and applies
+    signed weights to linear query expression matrices and Seurat layers.
+    The scorer implements the precomputed-weight path from scID 2.2 by
+    Boufea, Seth and Batada (2020) <doi:10.1016/j.isci.2020.100914>.
+    Reference fitting calls the original scID 2.2 package.
+License: GPL-3
+Encoding: UTF-8
+Imports: Matrix, mclust, stats, utils
+Suggests: jsonlite, SeuratObject (>= 5.0.0), scID (>= 2.2)
+URL: https://github.com/nbatada/scid_v2

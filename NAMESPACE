@@ -1,0 +1,6 @@
+export(scid_fit_reference)
+export(scid_fit_seurat)
+export(scid_score_matrix)
+export(scid_score_seurat)
+importFrom(stats, setNames)
+importFrom(mclust, densityMclust)

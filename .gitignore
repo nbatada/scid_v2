@@ -1,0 +1,10 @@
+.Rhistory
+.RData
+.Ruserdata
+Rplots.pdf
+/*.tar.gz
+/*.Rcheck/
+/build/
+/dist/
+/python/*.egg-info/
+__pycache__/

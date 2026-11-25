@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scid-v2"
+version = "0.1.0"
+description = "AnnData interface to scID 2.2 reference fitting and scoring"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-only"
+license-files = ["inst/COPYING", "inst/NOTICE.md"]
+maintainers = [{name = "Nizar N. Batada"}]
+dependencies = ["anndata", "numpy", "pandas", "scipy"]
+
+[tool.setuptools.packages.find]
+where = ["python"]
+
+[tool.setuptools.package-data]
+scid_v2 = ["_bridge.R"]
