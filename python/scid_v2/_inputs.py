@@ -35,6 +35,15 @@ def _select_expression(object_or_path, layer):
     return obj, selected
 
 
+def _encode_numpy_scalar(value):
+    if isinstance(value, np.generic):
+        if value.dtype.kind in ("i", "u"):
+            return int(value)
+        if value.dtype.kind == "f":
+            return float(value)
+    raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")
+
+
 def _run_bridge(obj, expression, request, rscript):
     # AnnData is cells x genes; the legacy R engine requires genes x cells.
     matrix = sparse.coo_matrix(expression.T)
@@ -45,9 +54,11 @@ def _run_bridge(obj, expression, request, rscript):
     with TemporaryDirectory(prefix="scid-") as temp:
         directory = Path(temp)
         (directory / "input.json").write_text(
-            json.dumps(request, allow_nan=False), encoding="utf-8"
+            json.dumps(request, allow_nan=False, default=_encode_numpy_scalar),
+            encoding="utf-8",
         )
-        mmwrite(directory / "input.mtx", matrix, precision=17)
+        # The gene and cell axes have distinct IDs even when their values are symmetric.
+        mmwrite(directory / "input.mtx", matrix, precision=17, symmetry="general")
         try:
             run = subprocess.run(
                 [rscript, "--vanilla", str(here / "_bridge.R"), temp],
