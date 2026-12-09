@@ -85,9 +85,13 @@ scid_score_matrix <- function(target, signature_weights, allow_missing_genes = F
   upstream <- .scid_load_upstream()
   # The legacy dependency can open a graphics device even when no figure is
   # requested. Isolate it from the caller's plot and from the working directory.
+  previous <- grDevices::dev.cur()
   grDevices::pdf(NULL)
   device <- grDevices::dev.cur()
-  on.exit(grDevices::dev.off(device), add = TRUE)
+  on.exit({
+    grDevices::dev.off(device)
+    if (previous %in% grDevices::dev.list()) grDevices::dev.set(previous)
+  }, add = TRUE)
   upstream$scid_multiclass(target_gem = target, markers = markers, weights = weights)
 }
 
